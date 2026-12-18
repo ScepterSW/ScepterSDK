@@ -75,11 +75,14 @@ public:
 
         std::string getNodeName() {return this->node_name;}
         std::string getCameraSN() const {return this->camera_sn;}
+        uint32_t getFrameRate() const {return this->framerate;}
         void SetCameraSN(std::string sn) {this->camera_sn = sn;}
+        void SetCameraFrameRate(uint32_t framerate) {this->framerate = framerate;}
         rclcpp::AsyncParametersClient::SharedPtr& getClient() { return this->asyncParam_client_;}
     rclcpp::AsyncParametersClient::SharedPtr asyncParam_client_;
     std::string node_name = "";
     std::string camera_sn = "";
+    uint32_t framerate = 15;
 };
 
 bool getCameraSN(std::shared_ptr<ScepterSingleFrameDelayTest>& node)
@@ -93,6 +96,22 @@ bool getCameraSN(std::shared_ptr<ScepterSingleFrameDelayTest>& node)
         node->SetCameraSN(response[0].value_to_string());
     } else {
         RCLCPP_WARN(node->get_logger(), "Failed to get camera_sn");
+        return false;
+    }
+    return true;
+}
+
+bool getCameraFrameRate(std::shared_ptr<ScepterSingleFrameDelayTest>& node)
+{
+    std::vector<std::string> param_names = {"framerate"};
+    auto future = node->getClient()->get_parameters(param_names);
+    auto status =  rclcpp::spin_until_future_complete(node, future, std::chrono::seconds(5));
+    if (status == rclcpp::FutureReturnCode::SUCCESS) {
+        auto response = future.get();
+        RCLCPP_INFO(node->get_logger(), "Response received param %s val %s", response[0].get_name().c_str(), response[0].value_to_string().c_str());
+        node->SetCameraFrameRate((uint32_t)response[0].as_int());
+    } else {
+        RCLCPP_WARN(node->get_logger(), "Failed to get framerate");
         return false;
     }
     return true;
@@ -113,6 +132,12 @@ int main(int argc, char * argv[])
     if (ret == false)
     {
         RCLCPP_INFO(rclcpp::get_logger("ScepterSingleFrameDelayTest"), "getCameraSN failed");
+        return -1;
+    }
+    ret = getCameraFrameRate(node);
+    if (ret == false)
+    {
+        RCLCPP_INFO(rclcpp::get_logger("ScepterSingleFrameDelayTest"), "getCameraFrameRate failed");
         return -1;
     }
     rclcpp::executors::SingleThreadedExecutor executor;
@@ -154,6 +179,7 @@ int main(int argc, char * argv[])
             executor.spin_some();
             loop_rate.sleep();
         }
+        std::this_thread::sleep_for(std::chrono::milliseconds(1000/node->getFrameRate()));
     }
     auto future = node->asyncParam_client_->set_parameters({rclcpp::Parameter("work_mode",0)});
     auto status =  executor.spin_until_future_complete(future, std::chrono::seconds(5));

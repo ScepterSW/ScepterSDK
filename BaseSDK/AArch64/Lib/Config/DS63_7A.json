@@ -3,10 +3,10 @@
     "connectType":"socket",
     "colorSensor": [
         {
-            "type": "irscolor"
+            "type": "colordriver"
         }    ],
     "toFSensor": [
         {
-            "type": "irstof"
+            "type": "tofdriver"
         }]
 }

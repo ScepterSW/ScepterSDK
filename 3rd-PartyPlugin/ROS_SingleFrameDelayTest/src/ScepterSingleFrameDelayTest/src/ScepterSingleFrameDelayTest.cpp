@@ -146,6 +146,7 @@ int main(int argc, char **argv)
             ROS_WARN_STREAM("Failed to set software trigger parameters for node ");
             break;
         }
+        std::this_thread::sleep_for(std::chrono::milliseconds(1000/FrameRate.value));
     }
     csvWriter.close();
     config.ints.clear();

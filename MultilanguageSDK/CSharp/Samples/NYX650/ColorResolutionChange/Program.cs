@@ -190,57 +190,6 @@ namespace ColorResolutionChange
 
             }
 
-
-
-            ushort x = new ushort();
-            ushort y = new ushort();
-            ushort width = new ushort();
-            ushort height = new ushort();
-            status = VNAPI.VN_GetColorAECROI(deviceHandle, ref x, ref y, ref width, ref height);
-            if (status == ScStatus.SC_OK)
-            {
-                Console.WriteLine("[VN_GetColorAECROI] success status:(" + status + ")." 
-                    + x+" , " + y + " , " + width + " , " + height);
-            }
-            else
-            {
-                Console.WriteLine("[VN_GetColorAECROI] fail status:(" + status + ").");
-                return 1;
-            }
-
-            x = 10;
-            y = 10;
-            width = 100;
-            height = 100;
-            status = VNAPI.VN_SetColorAECROI(deviceHandle, x, y, width, height);
-            if (status == ScStatus.SC_OK)
-            {
-                Console.WriteLine("[VN_SetColorAECROI] success status:(" + status + ")."
-                    + x + " , " + y + " , " + width + " , " + height);
-            }
-            else
-            {
-                Console.WriteLine("[VN_SetColorAECROI] fail status:(" + status + ").");
-                return 1;
-            }
-
-            x = 0;
-            y = 0;
-            width = 100;
-            height = 100;
-            status = VNAPI.VN_GetColorAECROI(deviceHandle, ref x, ref y, ref width, ref height);
-            if (status == ScStatus.SC_OK)
-            {
-                Console.WriteLine("[VN_GetColorAECROI] success status:(" + status + ")."
-                    + x + " , " + y + " , " + width + " , " + height);
-            }
-            else
-            {
-                Console.WriteLine("[VN_GetColorAECROI] fail status:(" + status + ").");
-                return 1;
-            }
-
-
             //Stop capturing the image stream
             status = VNAPI.VN_StopStream(deviceHandle);
             if (status == ScStatus.SC_OK)

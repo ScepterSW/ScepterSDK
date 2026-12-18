@@ -158,30 +158,6 @@ namespace ColorExposureTimeSetGet
                 return 1;
             }
 
-            float colorGain = 3.5F;
-            status = VNAPI.VN_SetColorGain(deviceHandle,  colorGain);
-            if (status == ScStatus.SC_OK)
-            {
-                Console.WriteLine("[VN_SetColorGain] success status:(" + status + "). Set the device color gain to " + colorGain);
-            }
-            else
-            {
-                Console.WriteLine("[VN_SetColorGain] fail status:(" + status + ").");
-                return 1;
-            }
-            colorGain = 0.0F;
-            status = VNAPI.VN_GetColorGain(deviceHandle, ref colorGain);
-
-            if (status == ScStatus.SC_OK)
-            {
-                Console.WriteLine("[VN_GetColorGain] success status:(" + status + "). The device color gain is " + colorGain + "\n");
-            }
-            else
-            {
-                Console.WriteLine("[VN_GetColorGain] fail status:(" + status + ").");
-                return 1;
-            }
-
             Console.WriteLine("---- To SC_EXPOSURE_CONTROL_MODE_AUTO ----");
             //switch exposure mode to auto
             status = VNAPI.VN_SetExposureControlMode(deviceHandle, ScSensorType.SC_COLOR_SENSOR, ScExposureControlMode.SC_EXPOSURE_CONTROL_MODE_AUTO);

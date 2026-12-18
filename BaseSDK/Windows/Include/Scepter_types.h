@@ -113,7 +113,7 @@ typedef struct
 } ScFrameReady;
 
 typedef void* ScDeviceHandle;
-
+typedef void* ScAinnModuleHandle;
 typedef struct
 {
     char            productName[64];    //!< Product type name.

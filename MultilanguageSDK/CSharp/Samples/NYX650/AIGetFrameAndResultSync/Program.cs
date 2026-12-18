@@ -238,6 +238,16 @@ namespace AIGetFrameAndResultSync
         public static ScStatus SetParams(ScDeviceHandle deviceHandle, ref ScepterAPI VNAPI)
         {
             ScStatus status = ScStatus.SC_OTHERS;
+            status = VNAPI.VN_AIModuleSetPreviewFrameTypeEnabled(deviceHandle, ScFrameType.SC_DEPTH_FRAME, 1);
+            if (status == ScStatus.SC_OK)
+            {
+                Console.WriteLine("[VN_AIModuleSetPreviewFrameTypeEnabled] success status:(" + status + "). Preview SC_DEPTH_FRAME.");
+            }
+            else
+            {
+                Console.WriteLine("[VN_AIModuleSetPreviewFrameTypeEnabled] fail status:(" + status + ").");
+                return status;
+            }
             //Set AI module continuous running.
             status = VNAPI.VN_AIModuleSetWorkMode(deviceHandle, ScAIModuleMode.AI_CONTINUOUS_RUN_MODE);
             if (status == ScStatus.SC_OK)

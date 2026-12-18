@@ -472,6 +472,48 @@ SCEPTER_C_API_EXPORT ScStatus scSetColorAECROI(ScDeviceHandle device, uint16_t x
 SCEPTER_C_API_EXPORT ScStatus scGetColorAECROI(ScDeviceHandle device, uint16_t* x, uint16_t* y, uint16_t* width, uint16_t* height);
 
 /**
+ * @brief        Set the ROI of ToF sensor in automatic mode. The interface is used in automatic mode.
+ * @param[in]    device			  The handle of the device on which to set the exposure time in microseconds.
+ * @param[in]    x				  The x point of the ROI. The value must be within the ToF's resolution.
+ * @param[in]    y				  The y point of the ROI. The value must be within the ToF's resolution.
+ * @param[in]    width			  The width of the ROI. The value must be within the ToF's resolution.
+ * @param[in]    height			  The height of the ROI. The value must be within the ToF's resolution.
+ * @return       ::SC_OK If the function succeeded, or one of the error values defined by ::ScStatus.
+ */
+SCEPTER_C_API_EXPORT ScStatus scSetToFAEROI(ScDeviceHandle device, uint16_t x, uint16_t y, uint16_t width, uint16_t height);
+
+/**
+ * @brief        Get the ROI of ToF sensor in automatic mode. The interface is used in automatic mode.
+ * @param[in]    device           The handle of the device on which to get the exposure time in microseconds.
+ * @param[out]   x				  The x point of the ROI. The value must be within the ToF's resolution.
+ * @param[out]   y				  The y point of the ROI. The value must be within the ToF's resolution.
+ * @param[out]   width			  The width of the ROI. The value must be within the ToF's resolution.
+ * @param[out]   height			  The height of the ROI. The value must be within the ToF's resolution.
+ * @return       ::SC_OK          If the function succeeded, or one of the error values defined by ::ScStatus.
+ */
+SCEPTER_C_API_EXPORT ScStatus scGetToFAEROI(ScDeviceHandle device, uint16_t* x, uint16_t* y, uint16_t* width, uint16_t* height);
+
+/**
+ * @brief        Set the ToF auto exposure parameters.
+ * @param[in]    device                   The handle of the device.
+ * @param[in]    AEThreshold              The AE threshold.
+ * @param[in]    AETargerLowerBound       The AE target lower bound.
+ * @param[in]    AETargerUppererBound     The AE target upper bound.
+ * @return       ::SC_OK                  If the function succeeded, or one of the error values defined by ::ScStatus.
+ */
+SCEPTER_C_API_EXPORT ScStatus scSetToFAEParameters(ScDeviceHandle device, uint16_t AEThreshold, uint16_t AETargerLowerBound, uint16_t AETargerUppererBound);
+
+/**
+ * @brief        Get the ToF auto exposure parameters.
+ * @param[in]    device                   The handle of the device.
+ * @param[out]   pAEThreshold             Pointer to a variable in which to store the AE threshold.
+ * @param[out]   pAETargerLowerBound      Pointer to a variable in which to store the AE target lower bound.
+ * @param[out]   pAETargerUppererBound    Pointer to a variable in which to store the AE target upper bound.
+ * @return       ::SC_OK                  If the function succeeded, or one of the error values defined by ::ScStatus.
+ */
+SCEPTER_C_API_EXPORT ScStatus scGetToFAEParameters(ScDeviceHandle device, uint16_t* pAEThreshold, uint16_t* pAETargerLowerBound, uint16_t* pAETargerUppererBound);
+
+/**
  * @brief        Get the maximum exposure time of sensor.
  * @param[in]    device           The handle of the device on which to get the exposure time in microseconds.
  * @param[in]    sensorType       The type of sensor (depth or color) from which to get parameter information. Pass in the applicable value defined by ::ScSensorType.
@@ -712,6 +754,23 @@ SCEPTER_C_API_EXPORT ScStatus scGetTransformDepthImgToColorSensorEnabled(ScDevic
 SCEPTER_C_API_EXPORT ScStatus scTransformDepthPointToColorPoint(const ScDeviceHandle device, const ScDepthVector3 depthPoint, const ScVector2u16 colorSize, ScVector2u16* pPointInColor);
 
 /**
+ * @brief        Returns the point value of the frame that the mapping of the color image to the geometry of the depth sensor.
+ *               This is the inverse operation of scTransformDepthPointToColorPoint(). Because a color pixel alone is not
+ *               enough to locate a unique 3D point, the depth of the point in color camera space must be provided. The
+ *               recommended source of that depth is the ::ScTransformDepthImgToColorSensorFrame obtained by scGetFrame()
+ *               after scSetTransformDepthImgToColorSensorEnabled(), since it stores the depth along the color camera's
+ *               optical axis at color resolution.
+ * @param[in]    device           The handle of the device on which to perform the operation.
+ * @param[in]    colorPoint       The point in color frame.
+ * @param[in]    colorPointZ      The depth of the point, in millimeters, along the color camera's optical axis.
+ * @param[in]    depthSize        The size(x = w,y = h) of depth frame.
+ * @param[out]   pPointInDepth    The point in the depth frame.
+ * @return       ::SC_OK          If the function succeeded. Returns ::SC_INVALID_PARAMS when the input has
+ *                                no valid counterpart in the depth frame (no depth, out of range, or behind the camera).
+ */
+SCEPTER_C_API_EXPORT ScStatus scTransformColorPointToDepthPoint(const ScDeviceHandle device, const ScVector2u16 colorPoint, const ScDepthPixel colorPointZ, const ScVector2u16 depthSize, ScVector2u16* pPointInDepth);
+
+/**
  * @brief        Converts the input points from depth coordinate space to world coordinate space.
  * @param[in]    device          The handle of the device on which to perform the operation.
  * @param[in]    pDepthVector    Pointer to a buffer containing the x, y, and z values of the depth coordinates to be converted. \n
@@ -797,5 +856,89 @@ SCEPTER_C_API_EXPORT ScStatus scStartUpgradeFirmWare(ScDeviceHandle device, char
  * @return       ::SC_OK      if the function succeeded, or one of the error values defined by ::ScStatus.
  */
 SCEPTER_C_API_EXPORT ScStatus scGetUpgradeStatus(ScDeviceHandle device, int32_t* pStatus, int32_t* pProcess);
+
+/**
+ * @brief        Enable or disable the specified GPIO of the device peripheral. The GPIO must be enabled before
+ *               invoking scSetPeripheralGPIOValue() to set its value.
+ * @param[in]    device       The handle of the device.
+ * @param[in]    index        The index of the GPIO, in range [0, GPIO count - 1]. The GPIO count can be obtained
+ *                            by invoking scGetPeripheralGPIOCount().
+ * @param[in]    bEnabled     True to enable the GPIO, false to disable it.
+ * @return       ::SC_OK      If the function succeeded, or one of the error values defined by ::ScStatus.
+ */
+SCEPTER_C_API_EXPORT ScStatus scSetPeripheralGPIOEnabled(ScDeviceHandle device, int index, bool bEnabled);
+
+/**
+ * @brief        Get the enabled status of the specified GPIO of the device peripheral.
+ * @param[in]    device       The handle of the device.
+ * @param[in]    index        The index of the GPIO, in range [0, GPIO count - 1]. The GPIO count can be obtained
+ *                            by invoking scGetPeripheralGPIOCount().
+ * @param[out]   bEnabled     Pointer to a variable in which to return the enabled status of the GPIO.
+ *                            True indicates the GPIO is enabled, false indicates it is disabled.
+ * @return       ::SC_OK      If the function succeeded, or one of the error values defined by ::ScStatus.
+ */
+SCEPTER_C_API_EXPORT ScStatus scGetPeripheralGPIOEnabled(ScDeviceHandle device, int index, bool* bEnabled);
+
+/**
+ * @brief        Enable or disable the specified LED of the device peripheral. The LED must be enabled before
+ *               invoking scSetPeripheralLEDValue() to set its value.
+ * @param[in]    device       The handle of the device.
+ * @param[in]    index        The index of the LED, in range [0, LED count - 1]. The LED count can be obtained
+ *                            by invoking scGetPeripheralLEDCount().
+ * @param[in]    bEnabled     True to enable the LED, false to disable it.
+ * @return       ::SC_OK      If the function succeeded, or one of the error values defined by ::ScStatus.
+ */
+SCEPTER_C_API_EXPORT ScStatus scSetPeripheralLEDEnabled(ScDeviceHandle device, int index, bool bEnabled);
+
+/**
+ * @brief        Get the enabled status of the specified LED of the device peripheral.
+ * @param[in]    device       The handle of the device.
+ * @param[in]    index        The index of the LED, in range [0, LED count - 1]. The LED count can be obtained
+ *                            by invoking scGetPeripheralLEDCount().
+ * @param[out]   bEnabled     Pointer to a variable in which to return the enabled status of the LED.
+ *                            True indicates the LED is enabled, false indicates it is disabled.
+ * @return       ::SC_OK      If the function succeeded, or one of the error values defined by ::ScStatus.
+ */
+SCEPTER_C_API_EXPORT ScStatus scGetPeripheralLEDEnabled(ScDeviceHandle device, int index, bool* bEnabled);
+
+/**
+ * @brief        Set the value of the specified GPIO of the device peripheral. The GPIO must be enabled by
+ *               invoking scSetPeripheralGPIOEnabled() in advance, otherwise the function returns an error.
+ * @param[in]    device       The handle of the device.
+ * @param[in]    index        The index of the GPIO, in range [0, GPIO count - 1]. The GPIO count can be obtained
+ *                            by invoking scGetPeripheralGPIOCount().
+ * @param[in]    value        The value to be set to the GPIO.
+ * @return       ::SC_OK      If the function succeeded, or one of the error values defined by ::ScStatus.
+ */
+SCEPTER_C_API_EXPORT ScStatus scSetPeripheralGPIOValue(ScDeviceHandle device, int index, int value);
+
+/**
+ * @brief        Set the value of the specified LED of the device peripheral. The LED must be enabled by
+ *               invoking scSetPeripheralLEDEnabled() in advance, otherwise the function returns an error.
+ * @param[in]    device       The handle of the device.
+ * @param[in]    index        The index of the LED, in range [0, LED count - 1]. The LED count can be obtained
+ *                            by invoking scGetPeripheralLEDCount().
+ * @param[in]    value        The value to be set to the LED, 0 indicates off, other values indicate on.
+ * @return       ::SC_OK      If the function succeeded, or one of the error values defined by ::ScStatus.
+ */
+SCEPTER_C_API_EXPORT ScStatus scSetPeripheralLEDValue(ScDeviceHandle device, int index, int value);
+
+/**
+ * @brief        Get the number of the GPIOs supported by the device peripheral.
+ * @param[in]    device       The handle of the device.
+ * @param[out]   value        Pointer to a variable in which to return the GPIO count. The valid index range of
+ *                            the GPIO APIs is [0, GPIO count - 1].
+ * @return       ::SC_OK      If the function succeeded, or one of the error values defined by ::ScStatus.
+ */
+SCEPTER_C_API_EXPORT ScStatus scGetPeripheralGPIOCount(ScDeviceHandle device, int* value);
+
+/**
+ * @brief        Get the number of the LEDs supported by the device peripheral.
+ * @param[in]    device       The handle of the device.
+ * @param[out]   value        Pointer to a variable in which to return the LED count. The valid index range of
+ *                            the LED APIs is [0, LED count - 1].
+ * @return       ::SC_OK      If the function succeeded, or one of the error values defined by ::ScStatus.
+ */
+SCEPTER_C_API_EXPORT ScStatus scGetPeripheralLEDCount(ScDeviceHandle device, int* value);
 
 #endif /* SCEPTER_API_H */

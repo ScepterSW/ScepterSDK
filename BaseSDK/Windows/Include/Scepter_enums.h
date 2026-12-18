@@ -32,6 +32,8 @@ typedef enum
     SC_PIXEL_FORMAT_BGR_888      = 6,   //!< Without compress, color image pixel format, 24 bits per pixel BGR format.
     SC_PIXEL_FORMAT_RGB_565      = 7,   //!< Without compress, color image pixel format, 16 bits per pixel RGB format.
     SC_PIXEL_FORMAT_BGR_565      = 8,   //!< Without compress, color image pixel format, 16 bits per pixel BGR format.
+	SC_PIXEL_FORMAT_RGB_JPEG     = 9,   //!< By jpeg decompress.
+
 } ScPixelFormat;
 
 /**
@@ -74,7 +76,7 @@ typedef enum
     SC_NO_CONFIG_FOLDER                     = -21,    //!< No product profile found.
     SC_WEB_SERVER_START_ERROR               = -22,    //!< WebServer Start/Restart error(IP or PORT 8080).
     SC_GET_OVER_STAY_FRAME                  = -23,    //!< The time from frame ready to get frame is out of 1s.
-    SC_CREATE_LOG_DIR_ERROR                 = -24,    //!< Create log directory error.
+    SC_GET_LOG_DIR_FAILED                 = -24,      //!< Get log directory failed.
     SC_CREATE_LOG_FILE_ERROR                = -25,    //!< Create log file error.
     SC_NO_ADAPTER_CONNECTED                 = -100,   //!< There is no adapter connected.
     SC_REINITIALIZED                        = -101,   //!< The SDK has been Initialized.
@@ -96,6 +98,9 @@ typedef enum
     SC_ALG_TRANSFER_PACKAGE_VERSION_FAILED  = -117,   //!< The morph AI package version check failed.
     SC_SN_NOT_MATCHED                       = -118,   //!< The sn number of opended device is not matched with input sn number.
     SC_ALG_TRANSFER_FILE_NOT_EXIST          = -119,   //!< The morph AI package not exits.
+    SC_AINN_LIB_ERROR                       = -120,   //!< The Ainn module is not exist or initialized failed.
+    SC_AINN_COMMAND_FAILED                  = -121,   //!< The Ainn command is executed failed.
+    SC_AINN_OPEN_FAILED                     = -122,   //!< The Ainn module open failed.
     SC_DEVICE_OVERHEATED                    = 1,      //!< The device is overheated
 
     SC_MORPH_COMMAND_FAILED                 = -201,   //!< The command is executed failed.

@@ -67,6 +67,12 @@ class DealThread(threading.Thread):
 
 def setParameters():
     # Set AI module continuous running.
+    ret = camera.scAIModuleSetPreviewFrameTypeEnabled(ScFrameType.SC_DEPTH_FRAME, True)
+    if ret == 0:
+        print("[scAIModuleSetPreviewFrameTypeEnabled] success, ScStatus({}). Preview SC_DEPTH_FRAME.".format(ret))
+    else:
+        print("[scAIModuleSetPreviewFrameTypeEnabled] fail, ScStatus({})".format(ret))
+        return ret
     ret = camera.scAIModuleSetWorkMode(ScAIModuleMode.AI_CONTINUOUS_RUN_MODE)
     if ret == 0:
         print("[scAIModuleSetWorkMode] success, ScStatus({}). Set AI_CONTINUOUS_RUN_MODE.".format(ret))

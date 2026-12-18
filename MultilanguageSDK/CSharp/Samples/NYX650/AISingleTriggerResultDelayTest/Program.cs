@@ -7,7 +7,7 @@ using Scepter_api;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 
-namespace DeviceSWTriggerMode
+namespace AISingleTriggerResultDelayTest
 {
     using ScDeviceHandle = System.IntPtr;
     class Program
@@ -175,6 +175,17 @@ namespace DeviceSWTriggerMode
             else
             {
                 Console.WriteLine("[VN_GetFrameRate] fail status:(" + status + ").");
+                return 1;
+            }
+            //set slave true
+            status = VNAPI.VN_SetWorkMode(deviceHandle, ScWorkMode.SC_SOFTWARE_TRIGGER_MODE);
+            if (status == ScStatus.SC_OK)
+            {
+                Console.WriteLine("[VN_SetWorkMode] success status:(" + status + "). Set SC_SOFTWARE_TRIGGER_MODE.");
+            }
+            else
+            {
+                Console.WriteLine("[VN_SetWorkMode] fail status:(" + status + ").");
                 return 1;
             }
             //Starts capturing the image stream

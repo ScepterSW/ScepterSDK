@@ -73,6 +73,20 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "DeviceUpgradeFirmWare", "De
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "ToFResolutionChange", "ToFResolutionChange\ToFResolutionChange.vcxproj", "{79C5B386-5178-46FA-8AB2-1E422712BFD9}"
 EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "AINNContinuousRunMode", "AINNContinuousRunMode\AINNContinuousRunMode.vcxproj", "{C2A73562-063F-432A-9442-873331CC1906}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "AINNModelSingleResultTest", "AINNModelSingleResultTest\AINNModelSingleResultTest.vcxproj", "{ADC90050-E991-4320-B94F-0E31DB059440}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "AINNGetFrameAndResultSync", "AINNGetFrameAndResultSync\AINNGetFrameAndResultSync.vcxproj", "{D87CA500-693F-4680-960C-808CD667BA82}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "AINNSingleReportMode", "AINNSingleReportMode\AINNSingleReportMode.vcxproj", "{4FAD6680-6304-4B9A-A9EE-1D851144DBAD}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "AINNSingleRunMode", "AINNSingleRunMode\AINNSingleRunMode.vcxproj", "{72157881-961A-4683-BAB6-A1F95008C192}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "AINNToCameraModelSingleFrameDelayTest", "AINNToCameraModelSingleFrameDelayTest\AINNToCameraModelSingleFrameDelayTest.vcxproj", "{07EC7BCA-8841-4536-A1BF-E09D92EA6B0D}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "AINNSingleTriggerResultDelayTest", "AINNSingleTriggerResultDelayTest\AINNSingleTriggerResultDelayTest.vcxproj", "{119D7D0B-B40A-4065-BBF2-B5EB9B7DA7F0}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|x64 = Debug|x64
@@ -219,6 +233,34 @@ Global
 		{79C5B386-5178-46FA-8AB2-1E422712BFD9}.Debug|x64.Build.0 = Debug|x64
 		{79C5B386-5178-46FA-8AB2-1E422712BFD9}.Release|x64.ActiveCfg = Release|x64
 		{79C5B386-5178-46FA-8AB2-1E422712BFD9}.Release|x64.Build.0 = Release|x64
+		{C2A73562-063F-432A-9442-873331CC1906}.Debug|x64.ActiveCfg = Debug|x64
+		{C2A73562-063F-432A-9442-873331CC1906}.Debug|x64.Build.0 = Debug|x64
+		{C2A73562-063F-432A-9442-873331CC1906}.Release|x64.ActiveCfg = Release|x64
+		{C2A73562-063F-432A-9442-873331CC1906}.Release|x64.Build.0 = Release|x64
+		{ADC90050-E991-4320-B94F-0E31DB059440}.Debug|x64.ActiveCfg = Debug|x64
+		{ADC90050-E991-4320-B94F-0E31DB059440}.Debug|x64.Build.0 = Debug|x64
+		{ADC90050-E991-4320-B94F-0E31DB059440}.Release|x64.ActiveCfg = Release|x64
+		{ADC90050-E991-4320-B94F-0E31DB059440}.Release|x64.Build.0 = Release|x64
+		{D87CA500-693F-4680-960C-808CD667BA82}.Debug|x64.ActiveCfg = Debug|x64
+		{D87CA500-693F-4680-960C-808CD667BA82}.Debug|x64.Build.0 = Debug|x64
+		{D87CA500-693F-4680-960C-808CD667BA82}.Release|x64.ActiveCfg = Release|x64
+		{D87CA500-693F-4680-960C-808CD667BA82}.Release|x64.Build.0 = Release|x64
+		{4FAD6680-6304-4B9A-A9EE-1D851144DBAD}.Debug|x64.ActiveCfg = Debug|x64
+		{4FAD6680-6304-4B9A-A9EE-1D851144DBAD}.Debug|x64.Build.0 = Debug|x64
+		{4FAD6680-6304-4B9A-A9EE-1D851144DBAD}.Release|x64.ActiveCfg = Release|x64
+		{4FAD6680-6304-4B9A-A9EE-1D851144DBAD}.Release|x64.Build.0 = Release|x64
+		{72157881-961A-4683-BAB6-A1F95008C192}.Debug|x64.ActiveCfg = Debug|x64
+		{72157881-961A-4683-BAB6-A1F95008C192}.Debug|x64.Build.0 = Debug|x64
+		{72157881-961A-4683-BAB6-A1F95008C192}.Release|x64.ActiveCfg = Release|x64
+		{72157881-961A-4683-BAB6-A1F95008C192}.Release|x64.Build.0 = Release|x64
+		{07EC7BCA-8841-4536-A1BF-E09D92EA6B0D}.Debug|x64.ActiveCfg = Debug|x64
+		{07EC7BCA-8841-4536-A1BF-E09D92EA6B0D}.Debug|x64.Build.0 = Debug|x64
+		{07EC7BCA-8841-4536-A1BF-E09D92EA6B0D}.Release|x64.ActiveCfg = Release|x64
+		{07EC7BCA-8841-4536-A1BF-E09D92EA6B0D}.Release|x64.Build.0 = Release|x64
+		{119D7D0B-B40A-4065-BBF2-B5EB9B7DA7F0}.Debug|x64.ActiveCfg = Debug|x64
+		{119D7D0B-B40A-4065-BBF2-B5EB9B7DA7F0}.Debug|x64.Build.0 = Debug|x64
+		{119D7D0B-B40A-4065-BBF2-B5EB9B7DA7F0}.Release|x64.ActiveCfg = Release|x64
+		{119D7D0B-B40A-4065-BBF2-B5EB9B7DA7F0}.Release|x64.Build.0 = Release|x64
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

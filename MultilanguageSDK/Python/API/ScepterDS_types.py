@@ -119,4 +119,9 @@ class ScAIResult(Structure):
                 ("pResultData",POINTER(c_uint8)),
                 ("dataLen", c_uint32),
                 ("resultTimestamp", c_uint64)]
-
+class ScAINNResult(Structure):
+    _pack_ = 1
+    _fields_ = [("resultIndex", c_uint32),
+                ("pResultData",POINTER(c_uint8)),
+                ("dataLen", c_uint32),
+                ("resultTimestamp", c_uint64)]

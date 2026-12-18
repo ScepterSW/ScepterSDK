@@ -31,9 +31,9 @@ camera = ScepterTofCam()
 
 def setParameters():
     # Set AI module continuous running.
-    ret = camera.scAIModuleSetWorkMode(ScAIModuleMode.AI_SINGLE_RUN_MODE)
+    ret = camera.scAIModuleSetWorkMode(ScAIModuleMode.AI_CONTINUOUS_RUN_MODE)
     if ret == 0:
-        print("[scAIModuleSetWorkMode] success, ScStatus({}). Set AI_SINGLE_RUN_MODE.".format(ret))
+        print("[scAIModuleSetWorkMode] success, ScStatus({}). Set AI_CONTINUOUS_RUN_MODE.".format(ret))
     else:
         print("[scAIModuleSetWorkMode] fail, ScStatus({})".format(ret))
         return ret

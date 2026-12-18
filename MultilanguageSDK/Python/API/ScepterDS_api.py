@@ -323,9 +323,28 @@ class ScepterTofCam():
     def scGetColorAECROI(self):
         x = c_uint16(0)
         y = c_uint16(0)
-        width =c_uint16(0)        
+        width =c_uint16(0)
         height =c_uint16(0)
         return sc_cam_lib.scGetColorAECROI(self.device_handle, byref(x), byref(y), byref(width), byref(height)), x.value, y.value, width.value, height.value
+
+    def scSetToFAEROI(self,  x = c_uint16(0), y = c_uint16(0), width = c_uint16(640), height =c_uint16(480)):
+        return sc_cam_lib.scSetToFAEROI(self.device_handle, x, y, width, height)
+
+    def scGetToFAEROI(self):
+        x = c_uint16(0)
+        y = c_uint16(0)
+        width =c_uint16(0)
+        height =c_uint16(0)
+        return sc_cam_lib.scGetToFAEROI(self.device_handle, byref(x), byref(y), byref(width), byref(height)), x.value, y.value, width.value, height.value
+
+    def scSetToFAEParameters(self,  AEThreshold = c_uint16(0), AETargerLowerBound = c_uint16(0), AETargerUppererBound = c_uint16(0)):
+        return sc_cam_lib.scSetToFAEParameters(self.device_handle, AEThreshold, AETargerLowerBound, AETargerUppererBound)
+
+    def scGetToFAEParameters(self):
+        pAEThreshold = c_uint16(0)
+        pAETargerLowerBound = c_uint16(0)
+        pAETargerUppererBound = c_uint16(0)
+        return sc_cam_lib.scGetToFAEParameters(self.device_handle, byref(pAEThreshold), byref(pAETargerLowerBound), byref(pAETargerUppererBound)), pAEThreshold.value, pAETargerLowerBound.value, pAETargerUppererBound.value
 
     def scGetMaxExposureTime(self, sensorType = ScSensorType.SC_COLOR_SENSOR):
         tmp = c_int32(1000)
@@ -427,6 +446,10 @@ class ScepterTofCam():
     def scTransformDepthPointToColorPoint(self, depthPoint = ScDepthVector3(), colorSize = ScVector2u16()):
         pPointInColor = ScVector2u16()
         return sc_cam_lib.scTransformDepthPointToColorPoint(self.device_handle, depthPoint, colorSize, byref(pPointInColor)), pPointInColor
+
+    def scTransformColorPointToDepthPoint(self, colorPoint = ScVector2u16(), colorPointZ = c_uint16(0), depthSize = ScVector2u16()):
+        pPointInDepth = ScVector2u16()
+        return sc_cam_lib.scTransformColorPointToDepthPoint(self.device_handle, colorPoint, colorPointZ, depthSize, byref(pPointInDepth)), pPointInDepth
 
     def scConvertDepthToPointCloud(self, pDepthVector = ScDepthVector3(), pointCount = c_int32(0), pSensorParam = ScSensorIntrinsicParameters()):
         tmp = ScVector3f * pointCount

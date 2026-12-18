@@ -78,6 +78,14 @@ else:
     print('[scAIModuleGetParam] fail ScStatus({}).'.format(str(ret)))
     exit(1)
 
+# Disable AI module.
+ret = camera.scAIModuleSetEnabled(c_bool(False))
+if ret == 0:
+    print("[scAIModuleSetEnabled] success, ScStatus({}). Disable AI module.".format(ret))
+else:
+    print("[scAIModuleSetEnabled] fail, ScStatus({})".format(ret))
+    exit(1)
+
 ret, frameRate = camera.scGetFrameRate()
 if  ret == 0:
     print('[scGetFrameRate] success ScStatus({}). The device frame rate is {}.'.format(str(ret), frameRate))
@@ -100,7 +108,7 @@ else:
     exit(1)
 
 curPath = os.getcwd()
-filename = curPath + "/CameraModelSingleFrameDelayTest.csv"
+filename = curPath + "/AIToCameraModelSingleFrameDelayTest.csv"
 try:
     file = open(filename, "w")
 except IOError:
@@ -132,7 +140,7 @@ for i in range(number):
         endTime = int(time.time()*1000)
         if  ret == 0:
             if 0 == frame.frameIndex % 10:
-                print('[scAIModuleGetResult] success ScStatus({}). frameType: {} frameIndex: {}'.format(str(ret), str(frame.frameType), str(frame.frameIndex)))
+                print('[scGetFrame] success ScStatus({}). frameType: {} frameIndex: {}'.format(str(ret), str(frame.frameType), str(frame.frameIndex)))
             exposureEndTime = frame.hardwaretimestamp
             frameIntervalTime = endTime - startTime
             frameIntervalNtpTime = endTime - exposureEndTime

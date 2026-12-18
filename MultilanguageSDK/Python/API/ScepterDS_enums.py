@@ -62,6 +62,9 @@ class ScReturnStatus(Enum):
     SC_NOT_FIND_DRIVERS_FOLDER      = -109
     SC_CAMERA_OPENING               = -110
     SC_CAMERA_OPENED_BY_ANOTHER_APP = -111
+    SC_AINN_LIB_ERROR               = -120
+    SC_AINN_COMMAND_FAILED          = -121
+    SC_AINN_OPEN_FAILED             = -122
     ScRetOthers                     = -255
     
 class ScConnectStatus(Enum):
@@ -84,4 +87,7 @@ class ScAIModuleMode(Enum):
     AI_SINGLE_RUN_MODE = 0x01
     AI_SINGLE_REPORT_MODE = 0x02
     
-
+class ScAINNModuleMode(Enum):
+    AINN_CONTINUOUS_RUN_MODE= 0x00
+    AINN_SINGLE_RUN_MODE = 0x01
+    AINN_SINGLE_REPORT_MODE = 0x02

@@ -91,21 +91,6 @@ else:
     print('[scGetExposureTime] fail ScStatus({}).'.format(str(ret)))
     exit(1)
 
-colorGain = 3.5
-ret = camera.scSetColorGain(c_float(colorGain))
-if 0 == ret:
-    print('[scSetColorGain] success ScStatus({}). Set the device color gain to  {}'.format(str(ret) ,str(colorGain)))
-else:
-    print('[scSetColorGain] fail ScStatus({}).'.format(str(ret)))
-    exit(1)
-
-ret, colorGainVal = camera.scGetColorGain()
-if 0 == ret:
-    print('[scGetColorGain] success ScStatus({}). The device color gain is {} \n'.format(str(ret) ,str(colorGainVal)))
-else:
-    print('[scGetColorGain] fail ScStatus({}).'.format(str(ret)))
-    exit(1)
-
 print("---- To SC_EXPOSURE_CONTROL_MODE_AUTO ----")
 '''switch exposure mode to auto'''
 ret = camera.scSetExposureControlMode(ScSensorType.SC_COLOR_SENSOR, ScExposureControlMode.SC_EXPOSURE_CONTROL_MODE_AUTO)

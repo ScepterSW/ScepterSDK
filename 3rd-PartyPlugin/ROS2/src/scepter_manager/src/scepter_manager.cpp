@@ -1199,30 +1199,32 @@ void ScepterManager::init_TF_info()
 
     ScStatus status = ScStatus::SC_OK;
     status = scGetSensorExtrinsicParameters(deviceHandle_, &this->extrinsics_);
+    tf2::Matrix3x3 rotation_matrix;
     if (status != ScStatus::SC_OK)
     {
         RCLCPP_INFO(this->get_logger(), "scGetSensorExtrinsicParameters failed status %d", status);
+        rotation_matrix.setIdentity();
     }
     else
     {
-        tf2::Matrix3x3 rotation_matrix(extrinsics_.rotation[0], extrinsics_.rotation[1], extrinsics_.rotation[2],
+        rotation_matrix = {extrinsics_.rotation[0], extrinsics_.rotation[1], extrinsics_.rotation[2],
                                     extrinsics_.rotation[3], extrinsics_.rotation[4], extrinsics_.rotation[5],
-                                    extrinsics_.rotation[6], extrinsics_.rotation[7], extrinsics_.rotation[8]);
-        double roll, pitch, yaw;
-        rotation_matrix.getRPY(roll, pitch, yaw);
-        quaternion_.setRPY(roll, pitch, yaw);
-        bool intraProcessComms = this->get_node_options().use_intra_process_comms();
-        RCLCPP_INFO(this->get_logger(), "Intra-process comms enabled: %s", intraProcessComms ? "YES" : "NO");
-        if(intraProcessComms == false)
-        {
-            static_tf_broadcaster_ = std::make_shared<tf2_ros::StaticTransformBroadcaster>(this);
-            publishStaticTF();
-        }
-        else
-        {
-            tf_broadcaster_ = std::make_shared<tf2_ros::TransformBroadcaster>(this);
-            timer_tf_ = this->create_wall_timer(std::chrono::seconds(1), [this]() {this->publishTF();});
-        }
+                                    extrinsics_.rotation[6], extrinsics_.rotation[7], extrinsics_.rotation[8]};
+    }
+    double roll, pitch, yaw;
+    rotation_matrix.getRPY(roll, pitch, yaw);
+    quaternion_.setRPY(roll, pitch, yaw);
+    bool intraProcessComms = this->get_node_options().use_intra_process_comms();
+    RCLCPP_INFO(this->get_logger(), "Intra-process comms enabled: %s", intraProcessComms ? "YES" : "NO");
+    if(intraProcessComms == false)
+    {
+        static_tf_broadcaster_ = std::make_shared<tf2_ros::StaticTransformBroadcaster>(this);
+        publishStaticTF();
+    }
+    else
+    {
+        tf_broadcaster_ = std::make_shared<tf2_ros::TransformBroadcaster>(this);
+        timer_tf_ = this->create_wall_timer(std::chrono::seconds(1), [this]() {this->publishTF();});
     }
     return;
 }
@@ -1314,62 +1316,66 @@ void ScepterManager::publishTF()
 }
 void ScepterManager::set_sensor_intrinsics() 
 {
+    info_msg.distortion_model = "plumb_bob";
     // Get camera parameters (intrinsic)
     ScStatus status = ScStatus::SC_OK;
     status = scGetSensorIntrinsicParameters(deviceHandle_, SC_TOF_SENSOR, &this->depth_intrinsics_);
     if (status != ScStatus::SC_OK)
     {
         RCLCPP_INFO(this->get_logger(), "scGetSensorIntrinsicParameters  tof sensor failed status %d", status);
-        return;
     }
+    else
+    {
+        info_msg.header.frame_id = depth_frame;
+        info_msg.d = {depth_intrinsics_.k1, depth_intrinsics_.k2, depth_intrinsics_.p1, depth_intrinsics_.p2,
+                    depth_intrinsics_.k3};
+        info_msg.k = {depth_intrinsics_.fx, 0, depth_intrinsics_.cx,
+                        0, depth_intrinsics_.fy, depth_intrinsics_.cy,
+                        0, 0, 1};
+        info_msg.p = {depth_intrinsics_.fx, 0, depth_intrinsics_.cx,
+                        0, 0, depth_intrinsics_.fy,
+                        depth_intrinsics_.cy, 0, 0,
+                        0, 1, 0};
+        
+        cameraInfoArr[0]=info_msg; // depth
+        cameraInfoArr[4]=info_msg; // color2depth
+
+        info_msg.header.frame_id = ir_frame;
+        cameraInfoArr[1]=info_msg; // ir
+
+        info_msg.header.frame_id = points_frame;
+        pointclound2_info_ = info_msg;
+    }
+
     status = scGetSensorIntrinsicParameters(deviceHandle_, SC_COLOR_SENSOR, &this->color_intrinsics_);
     if (status != ScStatus::SC_OK)
     {
         RCLCPP_INFO(this->get_logger(), "scGetSensorIntrinsicParameters color sensor failed status %d", status);
-        return;
     }
+    else
+    {
+        // Initialise camera info messages
+        info_msg.header.frame_id = color_frame;
+        info_msg.d = {color_intrinsics_.k1, color_intrinsics_.k2, color_intrinsics_.p1, color_intrinsics_.p2,
+                    color_intrinsics_.k3};
+        info_msg.k = {color_intrinsics_.fx, 0, color_intrinsics_.cx, 
+                        0, color_intrinsics_.fy, color_intrinsics_.cy,
+                        0, 0, 1};
+        info_msg.p = {color_intrinsics_.fx, 0, color_intrinsics_.cx,
+                        0, 0, color_intrinsics_.fy,
+                        color_intrinsics_.cy, 0, 0, 
+                        0, 1, 0};
+        info_msg.r.fill(0);
+        info_msg.r[0] = 1;
+        info_msg.r[4] = 1;
+        info_msg.r[8] = 1;
+        cameraInfoArr[2]=info_msg; // color
+        cameraInfoArr[3]=info_msg; // depth2color
 
-    // Initialise camera info messages
-    info_msg.distortion_model = "plumb_bob";
-    info_msg.header.frame_id = color_frame;
-    info_msg.d = {color_intrinsics_.k1, color_intrinsics_.k2, color_intrinsics_.p1, color_intrinsics_.p2,
-                color_intrinsics_.k3};
-    info_msg.k = {color_intrinsics_.fx, 0, color_intrinsics_.cx, 
-                    0, color_intrinsics_.fy, color_intrinsics_.cy,
-                    0, 0, 1};
-    info_msg.p = {color_intrinsics_.fx, 0, color_intrinsics_.cx,
-                    0, 0, color_intrinsics_.fy,
-                    color_intrinsics_.cy, 0, 0, 
-                    0, 1, 0};
-    info_msg.r.fill(0);
-    info_msg.r[0] = 1;
-    info_msg.r[4] = 1;
-    info_msg.r[8] = 1;
-    cameraInfoArr[2]=info_msg; // color
-    cameraInfoArr[3]=info_msg; // depth2color
-
-    info_msg.header.frame_id = depth2colorpoints_frame;
-    depth2colorpointclound2info = info_msg;
-
-    info_msg.header.frame_id = depth_frame;
-    info_msg.d = {depth_intrinsics_.k1, depth_intrinsics_.k2, depth_intrinsics_.p1, depth_intrinsics_.p2,
-                depth_intrinsics_.k3};
-    info_msg.k = {depth_intrinsics_.fx, 0, depth_intrinsics_.cx,
-                    0, depth_intrinsics_.fy, depth_intrinsics_.cy,
-                    0, 0, 1};
-    info_msg.p = {depth_intrinsics_.fx, 0, depth_intrinsics_.cx,
-                    0, 0, depth_intrinsics_.fy,
-                    depth_intrinsics_.cy, 0, 0,
-                    0, 1, 0};
-    
-    cameraInfoArr[0]=info_msg; // depth
-    cameraInfoArr[4]=info_msg; // color2depth
-
-    info_msg.header.frame_id = ir_frame;
-    cameraInfoArr[1]=info_msg; // ir
-
-    info_msg.header.frame_id = points_frame;
-    pointclound2_info_ = info_msg;
+        info_msg.header.frame_id = depth2colorpoints_frame;
+        depth2colorpointclound2info = info_msg;
+    }
+    return;
 }
 
 RCLCPP_COMPONENTS_REGISTER_NODE(ScepterManager)

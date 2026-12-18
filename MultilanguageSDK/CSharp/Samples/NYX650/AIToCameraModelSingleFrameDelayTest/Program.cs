@@ -7,7 +7,7 @@ using Scepter_api;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 
-namespace DeviceSWTriggerMode
+namespace AIToCameraModelSingleFrameDelayTest
 {
     using ScDeviceHandle = System.IntPtr;
     class Program
@@ -52,7 +52,7 @@ namespace DeviceSWTriggerMode
         }
         static int Main(string[] args)
         {
-            Console.WriteLine("---CameraModelSingleFrameDelayTest---");
+            Console.WriteLine("---AIToCameraModelSingleFrameDelayTest---");
 
             //about dev
             ScepterAPI VNAPI = new ScepterAPI();
@@ -175,6 +175,17 @@ namespace DeviceSWTriggerMode
                 Console.WriteLine("[VN_SetWorkMode] fail status:(" + status + ").");
                 return 1;
             }
+            //Disable AI module.
+            status = VNAPI.VN_AIModuleSetEnabled(deviceHandle, 0);
+            if (status == ScStatus.SC_OK)
+            {
+                Console.WriteLine("[VN_AIModuleSetEnabled] success status:(" + status + "). Disable AI module.");
+            }
+            else
+            {
+                Console.WriteLine("[VN_AIModuleSetEnabled] fail status:(" + status + ").");
+                return 1;
+            }
             //Starts capturing the image stream
             status = VNAPI.VN_StartStream(deviceHandle);
             if (status == ScStatus.SC_OK)
@@ -189,7 +200,7 @@ namespace DeviceSWTriggerMode
 
             try
             {
-                using (StreamWriter sWriter = new StreamWriter("CameraModelSingleFrameDelayTest.csv"))
+                using (StreamWriter sWriter = new StreamWriter("AIToCameraModelSingleFrameDelayTest.csv"))
                 {
                     sWriter.Close();
                 }
@@ -200,7 +211,7 @@ namespace DeviceSWTriggerMode
                 return 1;
             }
 
-            StreamWriter csvWriter = new StreamWriter("CameraModelSingleFrameDelayTest.csv");
+            StreamWriter csvWriter = new StreamWriter("AIToCameraModelSingleFrameDelayTest.csv");
             string strBuf = "frameIndex,cpu,mem,TotalDelay,ExcludeDelayofExposure";
             csvWriter.WriteLine(strBuf);
 
